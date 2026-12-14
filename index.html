@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燕云快讯 · 版本更新公告</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=ZCOOL+KuaiLe&display=swap">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; background:#0d0b09; color:#e8ddc8; }
+  .view { display:none; min-height:100vh; }
+  .view.active { display:block; }
+
+  /* ===== 视图一：燕云更新公告 ===== */
+  #view-notice { background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(196,152,74,.14), transparent 60%),
+      radial-gradient(900px 600px at 0% 110%, rgba(120,60,30,.18), transparent 60%),
+      #0d0b09; }
+  .yy-nav { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+      padding:14px 28px; background:rgba(13,11,9,.92); backdrop-filter:blur(8px); border-bottom:1px solid rgba(196,152,74,.25); }
+  .yy-logo { display:flex; align-items:center; gap:12px; }
+  .yy-seal { width:38px; height:38px; border:2px solid #c4984a; border-radius:6px; display:flex; align-items:center; justify-content:center;
+      font-family:'Noto Serif SC',serif; font-weight:900; color:#c4984a; font-size:15px; letter-spacing:1px; }
+  .yy-logo-text { font-family:'Noto Serif SC',serif; font-weight:900; font-size:20px; color:#e8ddc8; letter-spacing:3px; }
+  .yy-nav-links { display:flex; gap:26px; font-size:14px; color:#a99c82; }
+  .yy-nav-links span { cursor:pointer; transition:color .2s; }
+  .yy-nav-links span:hover, .yy-nav-links span.on { color:#c4984a; }
+  .yy-hero { max-width:960px; margin:0 auto; padding:56px 24px 20px; text-align:center; }
+  .yy-tag { display:inline-block; padding:5px 16px; border:1px solid rgba(196,152,74,.5); border-radius:999px;
+      color:#c4984a; font-size:13px; letter-spacing:2px; margin-bottom:20px; }
+  .yy-title { font-family:'Noto Serif SC',serif; font-weight:900; font-size:clamp(28px,5vw,46px); line-height:1.35;
+      background:linear-gradient(180deg,#f3e6c8,#c4984a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .yy-sub { margin-top:14px; color:#a99c82; font-size:15px; letter-spacing:1px; }
+  .yy-card { max-width:860px; margin:34px auto 0; background:linear-gradient(180deg,rgba(38,30,20,.85),rgba(24,19,13,.9));
+      border:1px solid rgba(196,152,74,.3); border-radius:14px; padding:38px 42px; cursor:pointer;
+      box-shadow:0 18px 50px rgba(0,0,0,.5); transition:transform .25s, border-color .25s, box-shadow .25s; position:relative; overflow:hidden; }
+  .yy-card:hover { transform:translateY(-4px); border-color:#c4984a; box-shadow:0 24px 60px rgba(196,152,74,.15); }
+  .yy-card::before { content:""; position:absolute; inset:0; background:linear-gradient(120deg,transparent 30%,rgba(196,152,74,.06) 50%,transparent 70%); pointer-events:none; }
+  .yy-card-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+  .yy-card-title { font-family:'Noto Serif SC',serif; font-size:22px; font-weight:700; color:#f0e4c9; }
+  .yy-badge { background:#8c2f22; color:#ffe9d6; font-size:12px; padding:4px 12px; border-radius:4px; letter-spacing:1px; }
+  .yy-meta { color:#8d8069; font-size:13px; margin-bottom:22px; }
+  .yy-list { list-style:none; }
+  .yy-list li { display:flex; gap:12px; padding:13px 0; border-bottom:1px dashed rgba(196,152,74,.18); font-size:15px; line-height:1.7; color:#d8cbae; }
+  .yy-list li:last-child { border-bottom:none; }
+  .yy-num { flex:none; width:24px; height:24px; margin-top:3px; border:1px solid #c4984a; border-radius:50%;
+      color:#c4984a; font-size:12px; display:flex; align-items:center; justify-content:center; font-family:'Noto Serif SC',serif; }
+  .yy-cta { margin-top:28px; display:flex; align-items:center; justify-content:center; gap:10px;
+      background:linear-gradient(180deg,#d8ac5c,#b0813a); color:#241a0c; font-weight:700; font-size:16px;
+      padding:14px 0; border-radius:8px; letter-spacing:2px; box-shadow:0 8px 24px rgba(196,152,74,.3); }
+  .yy-cta .arrow { animation:nudge 1.2s ease-in-out infinite; }
+  @keyframes nudge { 0%,100%{transform:translateX(0)} 50%{transform:translateX(6px)} }
+  .yy-hint { text-align:center; color:#6f6450; font-size:13px; margin-top:14px; }
+  .yy-footer { max-width:860px; margin:46px auto 0; padding:26px 24px 40px; border-top:1px solid rgba(196,152,74,.15);
+      color:#6f6450; font-size:12px; text-align:center; line-height:2; }
+
+  /* ===== 视图二：疯狂星期四 ===== */
+  #view-kfc { background:
+      radial-gradient(1000px 520px at 50% -10%, #ff4d3d 0%, transparent 60%),
+      repeating-linear-gradient(-45deg, #b3121b 0 46px, #a00e16 46px 92px);
+      color:#fff; }
+  .kfc-wrap { max-width:720px; margin:0 auto; padding:52px 22px 70px; text-align:center; }
+  .kfc-bucket { font-size:74px; line-height:1; filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)); animation:bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-12px) rotate(4deg)} }
+  .kfc-kicker { margin-top:18px; font-size:15px; letter-spacing:4px; color:#ffd9a8; }
+  .kfc-title { font-family:'ZCOOL KuaiLe','Noto Sans SC',sans-serif; font-size:clamp(44px,9vw,76px); margin-top:8px;
+      color:#fff; text-shadow:0 5px 0 #7c0a10, 0 12px 30px rgba(0,0,0,.4); letter-spacing:4px; }
+  .kfc-sub { margin-top:16px; font-size:clamp(16px,3vw,20px); color:#ffe9c9; line-height:1.9; }
+  .kfc-sub b { color:#ffd54a; }
+  .kfc-paper { margin:30px auto 0; background:#fff8ec; color:#5a3210; border-radius:14px; padding:26px 26px 22px;
+      text-align:left; font-size:15px; line-height:2; box-shadow:0 16px 40px rgba(0,0,0,.35); position:relative; }
+  .kfc-paper::before { content:"🍗 本周四限定情报"; display:block; font-weight:900; color:#b3121b; margin-bottom:8px; font-size:16px; }
+  .kfc-paper .line-through { text-decoration:line-through; color:#b09468; }
+  .v50-btn { margin-top:34px; width:100%; max-width:420px; border:none; cursor:pointer;
+      font-family:'ZCOOL KuaiLe','Noto Sans SC',sans-serif; font-size:30px; letter-spacing:3px; color:#7c0a10;
+      background:linear-gradient(180deg,#ffe27a,#ffc93c); padding:20px 0; border-radius:999px;
+      box-shadow:0 10px 0 #c98f1b, 0 22px 44px rgba(0,0,0,.4); transition:transform .12s, box-shadow .12s; }
+  .v50-btn:hover { transform:translateY(-3px); }
+  .v50-btn:active { transform:translateY(5px); box-shadow:0 4px 0 #c98f1b, 0 10px 24px rgba(0,0,0,.4); }
+  .v50-btn.done { background:linear-gradient(180deg,#9fe6a0,#5ec962); color:#0e4d12; box-shadow:0 10px 0 #3d8f42, 0 22px 44px rgba(0,0,0,.4); cursor:default; }
+  .exit-btn { margin-top:20px; width:100%; max-width:420px; border:2px dashed rgba(255,255,255,.55); cursor:not-allowed;
+      background:rgba(0,0,0,.22); color:rgba(255,255,255,.75); font-size:17px; font-weight:700; letter-spacing:2px;
+      padding:15px 0; border-radius:999px; transition:all .25s; font-family:'Noto Sans SC',sans-serif; }
+  .exit-btn.unlocked { border:2px solid #fff; background:#fff; color:#b3121b; cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .exit-btn.unlocked:hover { transform:translateY(-2px); }
+  .shake { animation:shake .45s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+  .kfc-note { margin-top:26px; font-size:12px; color:rgba(255,255,255,.55); line-height:1.9; }
+
+  /* 收款成功弹层 */
+  .toast-mask { position:fixed; inset:0; z-index:99; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:20px; }
+  .toast-mask.show { display:flex; }
+  .toast { background:#fff; color:#333; width:100%; max-width:360px; border-radius:16px; padding:34px 26px 26px; text-align:center;
+      animation:pop .35s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes pop { from{transform:scale(.6); opacity:0} to{transform:scale(1); opacity:1} }
+  .toast .ok { width:64px; height:64px; margin:0 auto 14px; border-radius:50%; background:#2aae67; color:#fff; font-size:34px;
+      display:flex; align-items:center; justify-content:center; }
+  .toast h3 { font-size:19px; margin-bottom:6px; color:#111; }
+  .toast .amount { font-size:36px; font-weight:900; color:#111; margin:8px 0 4px; }
+  .toast p { font-size:13px; color:#888; line-height:1.8; }
+  .toast button { margin-top:18px; width:100%; border:none; background:#2aae67; color:#fff; font-size:16px; font-weight:700;
+      padding:12px 0; border-radius:999px; cursor:pointer; }
+  .fly { position:fixed; z-index:98; font-size:30px; pointer-events:none; animation:flyup 1.4s ease-out forwards; }
+  @keyframes flyup { from{opacity:1; transform:translateY(0) rotate(0)} to{opacity:0; transform:translateY(-260px) rotate(40deg)} }
+
+  @media (max-width:640px){
+    .yy-nav-links { display:none; }
+    .yy-card { padding:26px 22px; margin-left:16px; margin-right:16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 视图一：燕云十六声更新公告（表面） ===== -->
+<div id="view-notice" class="view active">
+  <nav class="yy-nav">
+    <div class="yy-logo">
+      <div class="yy-seal"><span>燕云</span></div>
+      <span class="yy-logo-text">燕云快讯</span>
+    </div>
+    <div class="yy-nav-links">
+      <span><span>首页</span></span>
+      <span class="on"><span>公告</span></span>
+      <span><span>攻略</span></span>
+      <span><span>社区</span></span>
+    </div>
+  </nav>
+
+  <header class="yy-hero">
+    <div class="yy-tag"><span>官方公告 · UPDATE NOTICE</span></div>
+    <h1 class="yy-title">《燕云十六声》12月17日<br>版本更新维护公告</h1>
+    <p class="yy-sub">新版本「陌上花开」即将上线 · 停机维护预计 4 小时</p>
+  </header>
+
+  <article class="yy-card" id="notice-card" title="点击查看完整更新内容">
+    <div class="yy-card-head">
+      <span class="yy-card-title">📜 版本更新内容一览</span>
+      <span class="yy-badge">重要 · 必读</span>
+    </div>
+    <p class="yy-meta">发布时间：2026-12-14 10:00 ｜ 维护时间：12月17日 06:00 - 10:00</p>
+    <ul class="yy-list">
+      <li><span class="yy-num">壹</span><span>全新区域「清河郡·南陌」开放，新增世界探索事件 27 处，隐藏奇遇等你发现。</span></li>
+      <li><span class="yy-num">贰</span><span>新武器「陌刀」登场，配套武学心法「破阵子」同步上线，重击手感全面重做。</span></li>
+      <li><span class="yy-num">叁</span><span>限时活动「岁末围炉」开启：完成每日任务可领取限定外观与大量养成材料。</span></li>
+      <li><span class="yy-num">肆</span><span>门派平衡性调整：太极剑、醉拳等 9 套武学数值优化，论剑段位结算规则更新。</span></li>
+      <li><span class="yy-num">伍</span><span><b>神秘联动彩蛋</b>：本次更新埋入一个与「星期四」有关的全服彩蛋，详情请点击下方查看完整公告……</span></li>
+    </ul>
+    <div class="yy-cta"><span>点击查看完整更新详情</span><span class="arrow">→</span></div>
+    <p class="yy-hint">※ 完整公告包含维护补偿领取方式，请务必阅读</p>
+  </article>
+
+  <footer class="yy-footer">
+    <span>燕云快讯 · 玩家资讯站 ｜ 本页面为粉丝整活作品，与游戏官方无关</span><br>
+    <span>抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。</span>
+  </footer>
+</div>
+
+<!-- ===== 视图二：肯德基疯狂星期四（真身） ===== -->
+<div id="view-kfc" class="view">
+  <div class="kfc-wrap">
+    <div class="kfc-bucket">🍗</div>
+    <p class="kfc-kicker">KFC · CRAZY THURSDAY</p>
+    <h1 class="kfc-title">疯狂星期四</h1>
+    <p class="kfc-sub">
+      什么燕云更新？什么陌上花开？<br>
+      你点进来的那一刻，就已经被<b>疯狂星期四</b>包围了。<br>
+      版本会更新，游戏会维护，<b>只有星期四的炸鸡永远热烈</b>。
+    </p>
+
+    <div class="kfc-paper">
+      <span>本次「版本更新」真实内容如下：</span><br>
+      <span class="line-through">新区域「清河郡·南陌」</span> → 黄金脆皮鸡 ¥9.9<br>
+      <span class="line-through">新武器「陌刀」</span> → 香辣鸡腿堡买一送一<br>
+      <span class="line-through">限时活动「岁末围炉」</span> → 葡式蛋挞 8 只 ¥29.9<br>
+      <span>维护补偿 → <b>没有，除非你V我50</b></span>
+    </div>
+
+    <button class="v50-btn" id="btn-v50">💸 V他50</button>
+    <br>
+    <button class="exit-btn" id="btn-exit">🔒 退出网站（先V50解锁）</button>
+
+    <p class="kfc-note">
+      * 本页面纯属朋友间整活玩梗，按钮不会产生任何真实转账或扣款。<br>
+      * 疯狂星期四文学，人人有责。
+    </p>
+  </div>
+</div>
+
+<!-- 收款成功弹层（整活） -->
+<div class="toast-mask" id="toast-mask">
+  <div class="toast">
+    <div class="ok"><span>✓</span></div>
+    <h3>心意已收到！</h3>
+    <div class="amount">¥50.00</div>
+    <p>老板大气！老板身体健康！<br>（放心，这是玩梗，一分钱都没扣）<br>出口已解锁，星期四记得吃炸鸡 🍗</p>
+    <button id="toast-ok">好的，放我出去</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var paid = false;
+  var viewNotice = document.getElementById('view-notice');
+  var viewKfc = document.getElementById('view-kfc');
+  var btnV50 = document.getElementById('btn-v50');
+  var btnExit = document.getElementById('btn-exit');
+  var toastMask = document.getElementById('toast-mask');
+  var toastOk = document.getElementById('toast-ok');
+
+  /* ---- hash 路由 ---- */
+  function render(){
+    var isKfc = location.hash === '#kfc';
+    viewNotice.classList.toggle('active', !isKfc);
+    viewKfc.classList.toggle('active', isKfc);
+    document.title = isKfc ? '疯狂星期四 · V我50' : '燕云快讯 · 版本更新公告';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+
+  /* ---- 点击公告 → 跳转疯狂星期四 ---- */
+  document.getElementById('notice-card').addEventListener('click', function(){
+    location.hash = '#kfc';
+  });
+  document.querySelectorAll('.yy-nav-links span span').forEach(function(el){
+    el.parentElement.addEventListener('click', function(){ location.hash = '#kfc'; });
+  });
+
+  /* ---- 没V50之前，尝试关页/刷新时拦一道 ---- */
+  window.addEventListener('beforeunload', function(e){
+    if (location.hash === '#kfc' && !paid) {
+      e.preventDefault();
+      e.returnValue = '还没V50，真的要走了吗？';
+      return e.returnValue;
+    }
+  });
+
+  /* ---- V他50 ---- */
+  btnV50.addEventListener('click', function(){
+    if (paid) return;
+    paid = true;
+    btnV50.classList.add('done');
+    btnV50.textContent = '✅ 已V50 · 老板大气';
+    btnExit.classList.add('unlocked');
+    btnExit.textContent = '🚪 退出网站';
+    /* 炸鸡雨 */
+    for (var i = 0; i < 14; i++) {
+      (function(i){
+        setTimeout(function(){
+          var s = document.createElement('span');
+          s.className = 'fly';
+          s.textContent = ['🍗','🍔','🥧','💰'][i % 4];
+          s.style.left = (8 + Math.random()*84) + 'vw';
+          s.style.top = (55 + Math.random()*35) + 'vh';
+          document.body.appendChild(s);
+          setTimeout(function(){ s.remove(); }, 1500);
+        }, i * 90);
+      })(i);
+    }
+    setTimeout(function(){ toastMask.classList.add('show'); }, 600);
+  });
+
+  toastOk.addEventListener('click', function(){ toastMask.classList.remove('show'); });
+  toastMask.addEventListener('click', function(e){ if (e.target === toastMask) toastMask.classList.remove('show'); });
+
+  /* ---- 退出按钮：没V50点了只会抖 ---- */
+  btnExit.addEventListener('click', function(){
+    if (!paid) {
+      btnExit.classList.remove('shake');
+      void btnExit.offsetWidth;
+      btnExit.classList.add('shake');
+      btnExit.textContent = '🔒 不V50还想走？';
+      setTimeout(function(){ if(!paid) btnExit.textContent = '🔒 退出网站（先V50解锁）'; }, 1200);
+      return;
+    }
+    /* 已解锁：尝试关闭，浏览器不允许脚本关窗时跳空白页 */
+    window.open('', '_self');
+    window.close();
+    setTimeout(function(){ location.replace('about:blank'); }, 300);
+  });
+})();
+</script>
+</body>
+</html>
